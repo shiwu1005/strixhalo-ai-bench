@@ -1,3 +1,25 @@
+---
+license: mit
+language:
+  - zh
+  - en
+tags:
+  - strix-halo
+  - ryzen-ai-max
+  - amd
+  - rocm
+  - gfx1151
+  - comfyui
+  - benchmark
+  - local-llm
+  - sdxl
+  - musetalk
+pretty_name: Strix Halo (Ryzen AI Max+ 395) Local AI Benchmarks
+task_categories:
+  - text-to-image
+  - text-generation
+---
+
 # Strix Halo 本地 AI 实测（Ryzen AI Max+ 395 / Radeon 8060S / 96GB 统一内存）
 
 在 **Windows 11 + ROCm(torch 2.12.0+rocm7.14.0) + ComfyUI 0.44 + qwenox 0.1.5** 上，
