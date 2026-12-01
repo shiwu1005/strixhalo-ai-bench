@@ -1,0 +1,19 @@
+{
+  "meta": {
+    "measured_at": "2026-12-01",
+    "task": "upscaler comparison: same 512x512 base -> 2048x2048",
+    "base_image": "ash_capability_00031_.png (SDXL 512, seed 11)",
+    "metric_sharpness": "Laplacian variance on grayscale",
+    "metric_hf_energy": "mean abs adjacent-pixel diff",
+    "metric_composition": "normalized correlation vs base (downscaled 256)"
+  },
+  "results": [
+    { "model": "4x-UltraSharp.pth", "seconds": 12.4, "laplacian_var": 185.3, "hf_energy": 2.794, "corr_to_base": 0.9996, "verdict": "best" },
+    { "model": "RealESRGAN_x4.pth", "seconds": 14.6, "laplacian_var": 155.8, "hf_energy": 2.580, "corr_to_base": 0.998, "verdict": "good, slightly softer" },
+    { "model": "4x_foolhardy_Remacri.pth", "seconds": 11.7, "laplacian_var": 25.7, "hf_energy": 1.358, "corr_to_base": 1.000, "verdict": "too smooth for AI art" }
+  ],
+  "reference": {
+    "base_512": { "laplacian_var": 133.5, "hf_energy": 3.212 },
+    "direct_2048_generation": { "laplacian_var": 1154.3, "hf_energy": 5.209, "corr_to_base": 0.427, "note": "different image (same seed, different resolution) — not comparable" }
+  }
+}

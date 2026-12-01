@@ -1,0 +1,7 @@
+﻿*.log
+*.mp4
+*.png
+!.github/**
+node_modules/
+__pycache__/
+*.pyc

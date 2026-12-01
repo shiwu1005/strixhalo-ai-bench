@@ -1,0 +1,37 @@
+{
+  "meta": {
+    "measured_at": "2026-12-01",
+    "model": "MuseTalk v1.5 (unet.pth 3.24GB, dwpose, sd-vae, face-parse)",
+    "input": "512x512 photoreal portrait + 2s wav (16kHz mono) / 7.84s wav",
+    "os": "Windows 11",
+    "caveats": [
+      "MuseTalk 内部只生成 256x256 嘴部 patch 再贴回原分辨率",
+      "batch_size 默认 8，GPU 利用率低",
+      "训练域为真人 (HDTF)，动漫角色唇形不合用"
+    ]
+  },
+  "cpu_vs_directml": {
+    "cpu": { "torch": "2.0.1+cpu", "python": "3.10", "audio_2s": [116.4, 111.2] },
+    "directml": { "torch": "2.4.1 + torch-directml 0.2.5", "python": "3.10", "audio_2s": [92.3, 76.7], "speedup_warm": 1.45 },
+    "full_7_84s": { "cpu_seconds": 366.5, "directml": "failed: RuntimeError in torch._C._nn.silu (unsupported op)" }
+  },
+  "blur_root_cause": [
+    { "input": "768x768 close-up", "face_bbox": "469x550", "ratio_256_over_bbox": 0.47, "result": "blurry mouth (2.1x upscale)" },
+    { "input": "512x512 half-body", "face_bbox": "186x206", "ratio_256_over_bbox": 1.24, "result": "sharp" }
+  ],
+  "anime": {
+    "face_detected": true,
+    "bbox": "186x206",
+    "video_produced": true,
+    "quality": "mouth animates but follows real-human lip logic; not suitable for anime",
+    "recommendation": "use Live2D/VRM + viseme driving instead"
+  },
+  "fixes_required_to_run_on_windows": [
+    "face_alignment 1.5: get_detections_for_batch removed -> shim using detect_from_image",
+    "mmpose/mmcv: removed entirely, landmarks from face_alignment 68-point",
+    "torch.load(map_location=device) breaks on DirectML -> map_location='cpu'",
+    "torch.compile fails on Windows -> TORCHDYNAMO_DISABLE=1",
+    "YAML with Windows backslash paths -> use forward slashes",
+    "save_dir_full UnboundLocalError when input is image -> guarded cleanup"
+  ]
+}

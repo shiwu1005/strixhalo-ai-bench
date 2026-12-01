@@ -1,0 +1,52 @@
+{
+  "meta": {
+    "measured_at": "2026-12-01",
+    "comfyui": "0.44.0",
+    "torch": "2.12.0+rocm7.14.0",
+    "python": "3.13.12",
+    "gpu": "Radeon 8060S (gfx1151)",
+    "conditions": "qwen3.8 引擎(262k)运行时共存；1024x1024 基准"
+  },
+  "image_models": [
+    {
+      "model": "SDXL-Lightning (DreamShaperXL_Lightning, 6.46GB)",
+      "steps": 4,
+      "results": [
+        { "size": "1024x1024", "seconds": 12.2, "note": "热态；冷启动含加载 19.2s" },
+        { "size": "1536x1536", "steps": 6, "seconds": 43.6, "note": "会出现多主体外推" },
+        { "size": "2048x2048", "steps": 4, "seconds": 70.5, "note": "一只狐貍画成三只" },
+        { "size": "2048x1152", "steps": 6, "seconds": 24.8, "note": "宽幅正常" },
+        { "size": "2560x1440", "steps": 6, "seconds": 47.1, "note": "可用" }
+      ]
+    },
+    {
+      "model": "krea2_turbo_int8_convrot (12.57GB)",
+      "steps": 8,
+      "results": [
+        { "size": "1024x1024", "seconds": 49.6, "note": "与 LLM 引擎共存" },
+        { "size": "1024x1024", "seconds": 55.8, "note": "第二次" },
+        { "size": "1536x1536", "seconds": 113.0 },
+        { "size": "2048x2048", "seconds": 333.4, "note": "需停 LLM 引擎" }
+      ]
+    },
+    {
+      "model": "Qwen-Image-2.1-Omni-UC-fp8 (6.63GB) + qwen3vl_8b TE + qwen_image_2.1_vae",
+      "results": [
+        { "size": "1024x1024", "steps": 20, "seconds": 141.2 },
+        { "size": "1024x1024", "steps": 8, "seconds": 55.7 }
+      ]
+    },
+    {
+      "model": "FLUX 3 Image Klein (int8-convrot 5.43GB)",
+      "results": [
+        { "size": "1024x1024", "steps": 16, "seconds": 33.4, "note": "管线未接通：缺 prompt upsampler，输出噪声" }
+      ]
+    }
+  ],
+  "upscale_plus_generate": [
+    { "flow": "SDXL 512 + UltraSharp 4x", "size": "2048x2048", "seconds": 16.6 },
+    { "flow": "SDXL 512 + ESRGAN 4x", "size": "2048x2048", "seconds": 23.2 },
+    { "flow": "hires-fix 512→1024", "size": "1024x1024", "seconds": 78.1 },
+    { "flow": "hires-fix 1024→2048", "size": "2048x2048", "seconds": 427.9 }
+  ]
+}
